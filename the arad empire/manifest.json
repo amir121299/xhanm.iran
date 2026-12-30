@@ -1,0 +1,17 @@
+{
+  "name": "امپراتوری آراد • ARIANA: EMPIRE AT WAR",
+  "short_name": "امپراتوری آراد",
+  "description": "بازی استراتژیک و داستانی انیمه‌ای به سبک کلش اف کلنز — ساخته امیرحسین بهین مقدم",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "assets/characters/arad.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
