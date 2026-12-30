@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1424" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>امپراتوری آراد • ARIANA: EMPIRE AT WAR</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ==================== 1. SPLASH / TITLE SCREEN ==================== -->
+    <section id="screen-splash" class="screen active">
+      <div class="splash-bg">
+        <img id="splash-panorama-img" src="assets/art/empire_panorama.png" alt="امپراتوری آراد" onerror="this.style.display='none'" />
+        <div class="splash-overlay"></div>
+        <canvas id="splash-particles"></canvas>
+      </div>
+
+      <div class="splash-top-bar">
+        <div class="splash-top-left">
+          <button id="btn-splash-sound" class="icon-pill" title="صدا" aria-label="تنظیم صدا">
+            <span class="sound-icon">🔊</span>
+          </button>
+          <button id="btn-splash-fullscreen" class="icon-pill" title="تمام‌صفحه" aria-label="تمام‌صفحه">⛶</button>
+        </div>
+        <button id="btn-splash-about" class="gold-pill-btn">
+          <span>📜</span>
+          <span>درباره</span>
+        </button>
+      </div>
+
+      <div class="splash-center">
+        <div class="splash-crest-ring">
+          <img src="assets/characters/arad.jpg" alt="آراد" class="splash-hero-avatar" />
+          <div class="crest-crown">👑</div>
+        </div>
+        <div class="splash-en-title">ARIANA: EMPIRE AT WAR • 3D EDITION</div>
+        <h1 class="splash-fa-title">امپراتوری آراد</h1>
+        <p class="splash-subtitle">مدیریت امپراتوری • قلمرو سه‌بعدی کلش با ورود به داخل کافه و کمپ • نبرد اول‌شخص سه‌بعدی</p>
+
+        <div class="splash-cast-strip">
+          <img src="assets/characters/messenger_soldier.jpg" alt="سرباز خبررسان" title="پیک سلطنتی" />
+          <img src="assets/characters/defeated_king.jpg" alt="پادشاه شکست‌خورده" title="پادشاه شکست‌خورده" />
+          <img src="assets/characters/northern_commander.jpg" alt="فرمانده شمال" title="فرمانده سرزمین شمال" />
+          <img src="assets/characters/desert_commander.jpg" alt="فرمانده صحرا" title="فرمانده سرزمین صحرا" />
+          <img src="assets/characters/shadow_commander.jpg" alt="فرمانده سایه‌ها" title="فرمانده سرزمین سایه‌ها" />
+          <img src="assets/characters/fire_commander.jpg" alt="فرمانده آتش" title="فرمانده سرزمین آتش" />
+        </div>
+      </div>
+
+      <div class="splash-actions">
+        <div class="mode-selector-grid" id="splash-mode-selector">
+          <button class="mode-choice-card selected" data-mode="2d" id="btn-mode-2d">
+            <span class="mode-badge recommended">🌟 پیشنهادی</span>
+            <strong>حالت دو بعدی (کامل و شگفت‌انگیز)</strong>
+            <small>گرافیک هنری کلشی، روان و دقیق + ورود به مکان‌ها + کنترل آراد با ۱۰۰ جان</small>
+          </button>
+          <button class="mode-choice-card" data-mode="3d" id="btn-mode-3d">
+            <span class="mode-badge beta">🧪 بتا</span>
+            <strong>حالت سه‌بعدی (آزمایشی)</strong>
+            <small>دنیای سه‌بعدی، چرخش بناها و نبرد اول‌شخص سه‌بعدی</small>
+          </button>
+        </div>
+
+        <button id="btn-continue-game" class="btn-clash-primary hidden">
+          <span>⚔️ ادامه فرمانروایی</span>
+          <small id="continue-summary"></small>
+        </button>
+        <button id="btn-new-game" class="btn-clash-gold">
+          <span>🏰 شروع امپراتوری جدید</span>
+        </button>
+        <button id="btn-splash-about-main" class="btn-clash-secondary">
+          <span>ℹ️ درباره بازی و سازنده</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CAPITAL SELECTION SCREEN ==================== -->
+    <section id="screen-capital" class="screen">
+      <div class="capital-inner">
+        <div class="panel-header-hero">
+          <span class="tag-badge">آغاز امپراتوری</span>
+          <h2>پایتخت خودت را انتخاب کن</h2>
+          <p>فرمانده آراد! اولین سرزمین خود را بنا کن. پس از ورود به صفحه مدیریت، می‌توانی قلمرو سه‌بعدی را بسازی، وارد کافه و کمپ شوی و سپاهت را برای نبرد آماده کنی.</p>
+        </div>
+
+        <div id="capital-cards" class="capital-list"></div>
+
+        <div class="capital-footer">
+          <button id="btn-confirm-capital" class="btn-clash-gold" disabled>
+            <span>👑 تاج‌گذاری و ورود به امپراتوری</span>
+          </button>
+          <button id="btn-back-splash" class="btn-text-back">بازگشت به صفحه اصلی</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MAIN STRUCTURED FULLSCREEN GAME SHELL ==================== -->
+    <section id="screen-game" class="screen">
+
+      <!-- Clean Docked Top HUD (No overlapping clutter!) -->
+      <header id="hud-top" class="hud-top">
+        <div class="hud-row">
+          <button id="btn-hud-hero" class="hud-hero-chip" title="پروفایل آراد">
+            <img id="hud-arad-avatar" src="assets/characters/arad.jpg" alt="آراد" />
+            <div class="hud-hero-meta">
+              <div class="hud-hero-name-row">
+                <span id="hud-arad-title">آراد</span>
+                <span id="hud-townhall-lvl" class="lvl-pill">دژ ۱</span>
+              </div>
+              <div class="hud-sub-line">
+                <span id="hud-alignment-label">⚖️ عادل</span>
+                <span>•</span>
+                <span id="hud-territory-area">🌍 ۴۰۰ هکتار</span>
+              </div>
+            </div>
+          </button>
+
+          <div class="hud-resources-row">
+            <div class="res-pill res-gold" title="طلا"><span>🪙</span><span id="hud-gold">3,200</span></div>
+            <div class="res-pill res-elixir" title="اکسیر"><span>🔮</span><span id="hud-elixir">2,200</span></div>
+            <div class="res-pill res-energy" title="انرژی"><span>⚡</span><span id="hud-energy">100/100</span></div>
+          </div>
+
+          <div class="hud-quick-actions">
+            <button id="btn-hud-herald" class="hud-mini-btn herald-btn" title="سرباز خبررسان">
+              <img src="assets/characters/messenger_soldier.jpg" alt="پیک" />
+              <span class="herald-dot hidden" id="herald-unread-dot">!</span>
+            </button>
+            <button id="btn-hud-fullscreen" class="hud-mini-btn" title="تمام‌صفحه">⛶</button>
+            <button id="btn-hud-mode-switch" class="hud-mini-btn mode-switch-btn" title="تغییر حالت ۲D / ۳D">🌟 ۲D</button>
+            <button id="btn-hud-sound" class="hud-mini-btn" title="صدا">🔊</button>
+            <button id="btn-hud-about" class="hud-mini-btn about-mini-btn" title="درباره">درباره</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Workspace Tabs -->
+      <main id="main-view" class="main-view">
+
+        <!-- TAB 1: EMPIRE MANAGEMENT DASHBOARD (Default Landing Screen!) -->
+        <div id="tab-manage" class="tab-pane active">
+          <div class="section-scroll wide-grid-scroll">
+            <div class="manage-hero-card">
+              <div class="manage-hero-info">
+                <span class="tag-badge" id="manage-capital-badge">🏰 پایتخت: دژ زرین آریانا</span>
+                <h2>داشبورد مدیریت امپراتوری و قلمرو</h2>
+                <p>تمام امور اقتصادی، تربیت سپاه، تقویت نیروها در کافه و کمپ، و گسترش قلمرو را از این بخش منظم کنترل کن و هر زمان خواستی وارد نمای سه‌بعدی شو.</p>
+                <div class="manage-kpi-row">
+                  <div class="kpi-pill">🛡️ سپاه: <strong id="mgr-army">6,700 / 7,000</strong></div>
+                  <div class="kpi-pill">💪 تقویت: <strong id="mgr-buff">+5%</strong></div>
+                  <div class="kpi-pill">🧱 دفاع: <strong id="mgr-defense">50</strong></div>
+                  <div class="kpi-pill">👑 رضایت: <strong id="mgr-morale">88%</strong></div>
+                  <div class="kpi-pill">🌍 وسعت: <strong id="mgr-grid">۹×۹</strong></div>
+                </div>
+              </div>
+              <div class="manage-hero-cta">
+                <button class="btn-clash-gold" id="btn-go-3d-kingdom">
+                  <span>🏰 ورود به قلمرو سه‌بعدی (ساخت و پیاده‌روی)</span>
+                </button>
+                <button class="btn-clash-primary" id="btn-go-war-map">
+                  <span>⚔️ حمله و نقشه نبردهای کلش</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="manage-grid">
+              <div class="manage-card">
+                <div class="manage-card-head">
+                  <span>☕ کافه، کمپ و تقویت افراد</span>
+                  <strong id="mgr-energy-badge">⚡ 100/100</strong>
+                </div>
+                <p>سرو نوشیدنی‌های انرژی در کافه، برگزاری رژه در کمپ نظامی و افزایش دائمی جان و قدرت ضربه کل سربازان در جنگ‌ها.</p>
+                <div class="manage-card-btns">
+                  <button class="bqc-btn" id="mgr-btn-cafe">☕ مدیریت کافه و تقویت</button>
+                  <button class="bqc-btn visit" id="mgr-btn-visit-cafe">🚪 ورود به داخل کافه ۳D</button>
+                </div>
+              </div>
+
+              <div class="manage-card">
+                <div class="manage-card-head">
+                  <span>⚔️ پادگان و آماده‌سازی سپاه</span>
+                  <strong id="mgr-troop-summary">۱۷ گروه</strong>
+                </div>
+                <p>تربیت پیاده‌نظام، کمانداران، سواره‌نظام جناحی و منجنیق‌های دیوارشکن برای نبردهای ده هزار نفری.</p>
+                <div class="manage-card-btns">
+                  <button class="bqc-btn" id="mgr-btn-train">🛡️ تربیت سپاه</button>
+                  <button class="bqc-btn visit" id="mgr-btn-visit-camp">⛺ ورود به داخل کمپ ۳D</button>
+                </div>
+              </div>
+
+              <div class="manage-card">
+                <div class="manage-card-head">
+                  <span>⚖️ مالیات، خزانه و معادن</span>
+                  <strong id="mgr-tax-label">مالیات متعادل</strong>
+                </div>
+                <p>تنظیم نرخ مالیات (کم، متعادل، سنگین)، جمع‌آوری فوری طلای معادن و چشمه اکسیر و حفظ رضایت مردم.</p>
+                <div class="manage-card-btns">
+                  <button class="bqc-btn" id="mgr-btn-tax">⚖️ دیوان مالیات</button>
+                  <button class="bqc-btn secondary" id="mgr-btn-collect">✨ برداشت منابع معادن</button>
+                </div>
+              </div>
+
+              <div class="manage-card">
+                <div class="manage-card-head">
+                  <span>🌍 مدیریت و گسترش قلمرو</span>
+                  <strong id="mgr-area-label">۴۰۰ هکتار</strong>
+                </div>
+                <p>زمین‌های اطراف قلعه را آزاد کن یا با فتح دشمنان در جنگ، مساحت واقعی نقشه سه‌بعدی را بزرگ‌تر کن.</p>
+                <div class="manage-card-btns">
+                  <button class="bqc-btn" id="mgr-btn-expand">🌍 گسترش زمین قلمرو</button>
+                  <button class="bqc-btn secondary" id="mgr-btn-shop">🏗️ ساخت آزاد بنا و دیوار</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="manage-herald-strip" id="mgr-herald-preview"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: 3D KINGDOM BUILDER, WALK & REAL INTERIORS -->
+        <div id="tab-village" class="tab-pane">
+          <div class="village-stage" id="village-3d-stage">
+            <div id="village-3d-mount" class="three-mount"></div>
+
+            <!-- Tidy Corner Status Pill -->
+            <div class="village-corner-status" id="village-corner-status">
+              <span id="village-mode-badge">🏰 نمای سه‌بعدی کلش • زمین <b id="village-grid-dim">۹×۹</b></span>
+              <button id="btn-collect-all" class="collect-all-btn hidden">✨ برداشت همه</button>
+            </div>
+
+            <!-- Placement / Rotation Bar (shown only when building or moving) -->
+            <div id="placement-banner" class="placement-banner hidden">
+              <span id="placement-banner-text">روی خانه خالی کلیک کن تا ساخته شود</span>
+              <div class="placement-actions">
+                <button id="btn-rotate-placement" class="b-mini-btn rotate-btn">🔄 چرخش ۹۰°</button>
+                <button id="btn-cancel-placement" class="b-mini-btn danger">اتمام / انصراف</button>
+              </div>
+            </div>
+
+            <!-- Walk Mode / Interior Mode Clean HUD -->
+            <div id="walk-mode-overlay" class="walk-mode-overlay hidden">
+              <div class="walk-bar">
+                <span class="walk-loc-title" id="walk-loc-title">🚶 پیاده‌روی در قلمرو (از موانع عبور نمی‌کند)</span>
+                <div class="walk-bar-btns">
+                  <button id="btn-exit-interior" class="b-mini-btn hidden" style="background:#0284c7;">🚪 خروج از ساختمان</button>
+                  <button id="btn-exit-walk" class="b-mini-btn danger">🔙 بازگشت به نمای بالا</button>
+                </div>
+              </div>
+
+              <!-- Quick travel buttons -->
+              <div class="walk-quick-locs" id="walk-quick-locs"></div>
+
+              <!-- Contextual Prompt when at Door or Interior Station -->
+              <div id="walk-interact-card" class="walk-interact-card hidden"></div>
+
+              <!-- Mobile Touch Joystick -->
+              <div id="walk-joystick" class="virtual-joystick">
+                <div class="joystick-base">
+                  <div class="joystick-knob" id="walk-joystick-knob"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Selected Building Card -->
+            <div id="building-quick-card" class="building-quick-card hidden"></div>
+          </div>
+
+          <!-- Clean Single-Row Toolbar for 3D Tab -->
+          <div class="village-toolbar" id="village-toolbar">
+            <button class="v-tool-btn" id="btn-open-shop">🏗️ ساخت آزاد</button>
+            <button class="v-tool-btn primary" id="btn-enter-walk-mode">🚶 پیاده‌روی و ورود به مکان‌ها</button>
+            <button class="v-tool-btn" id="btn-expand-territory">🌍 گسترش قلمرو</button>
+            <button class="v-tool-btn" id="btn-open-cafe-camp">☕ کافه و تقویت</button>
+          </div>
+        </div>
+
+        <!-- TAB 3: WORLD MAP & CAMPAIGN BATTLES -->
+        <div id="tab-war" class="tab-pane">
+          <div class="section-scroll wide-grid-scroll">
+            <div class="war-hero-banner">
+              <div>
+                <span class="tag-badge">حمله کلشی + نبرد اول‌شخص سه‌بعدی</span>
+                <h3>جبهه‌های امپراتوری آریانا</h3>
+                <p>فتح هر سرزمین، علاوه بر غنیمت طلا و اکسیر، نقشه قلمرو سه‌بعدی تو را بزرگ‌تر می‌کند! در حین نبرد با دکمه «اول‌شخص سه‌بعدی» خودت شمشیر بزن.</p>
+              </div>
+              <div class="army-readiness-box">
+                <span>سپاه آماده + ضریب تقویت:</span>
+                <strong id="war-army-power">0 سرباز</strong>
+              </div>
+            </div>
+
+            <div id="campaign-list" class="campaign-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: COMMANDERS & ARAD PROGRESSION -->
+        <div id="tab-commanders" class="tab-pane">
+          <div class="section-scroll wide-grid-scroll">
+            <div id="arad-progression-card" class="arad-progression-card"></div>
+            <h3 class="sub-heading">فرماندهان و قهرمانان قلمرو</h3>
+            <p class="sub-caption">فرماندهان متحد در نبردهای کلشی در کنار آراد به میدان می‌آیند و قدرت ارتش را افزایش می‌دهند.</p>
+            <div id="commanders-grid" class="commanders-grid"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: STORY CHRONICLES & MESSENGER DISPATCHES -->
+        <div id="tab-story" class="tab-pane">
+          <div class="section-scroll wide-grid-scroll">
+            <div class="herald-header-card">
+              <img src="assets/characters/messenger_soldier.jpg" alt="سرباز خبررسان" class="herald-portrait-lg" />
+              <div>
+                <span class="tag-badge">پیک سلطنتی امپراتوری</span>
+                <h3>گزارش‌های میدانی سرباز خبررسان</h3>
+                <p>اخبار تحرکات دشمن، وضع مالیات، گسترش قلمرو و پیمان‌های سیاسی.</p>
+              </div>
+            </div>
+
+            <div id="ending-status-card" class="ending-status-card"></div>
+
+            <h3 class="sub-heading">آخرین اخبار و پیام‌های پیک</h3>
+            <div id="herald-feed" class="herald-feed"></div>
+
+            <h3 class="sub-heading">سرنوشت امپراتوری (تصمیم‌های سرنوشت‌ساز)</h3>
+            <div id="story-history-list" class="story-history-list"></div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Clean 5-Tab Bottom Navigation Bar -->
+      <nav id="nav-bottom" class="nav-bottom">
+        <button class="nav-btn active" data-tab="manage">
+          <span class="nav-ico">📊</span>
+          <span>مدیریت</span>
+        </button>
+        <button class="nav-btn" data-tab="village">
+          <span class="nav-ico">🏰</span>
+          <span id="nav-village-label">قلمرو ۲D</span>
+        </button>
+        <button class="nav-btn" data-tab="war">
+          <span class="nav-ico">⚔️</span>
+          <span>نبرد و نقشه</span>
+        </button>
+        <button class="nav-btn" data-tab="commanders">
+          <span class="nav-ico">🛡️</span>
+          <span>فرماندهان</span>
+        </button>
+        <button class="nav-btn" data-tab="story">
+          <span class="nav-ico">📜</span>
+          <span>اخبار و داستان</span>
+          <span id="nav-story-badge" class="nav-badge hidden">!</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ==================== 4. FULLSCREEN 3D BATTLE SCREEN ==================== -->
+    <section id="screen-battle" class="screen">
+      <div class="battle-hud-top">
+        <div class="battle-top-row">
+          <div class="battle-army-vs">
+            <span class="ally-count">سپاه تو: <b id="battle-ally-troops">0</b></span>
+            <span class="vs-sep">⚔️</span>
+            <span class="enemy-count">دشمن: <b id="battle-enemy-troops">0</b></span>
+            <span class="fps-energy-pill" id="battle-arad-hp">❤️ ۱۰۰/۱۰۰</span>
+            <span class="fps-energy-pill" id="battle-fps-energy">⚡ ۱۰۰</span>
+          </div>
+          <div class="battle-timer-stars">
+            <span id="battle-timer" class="battle-timer">02:30</span>
+            <div class="battle-stars" id="battle-stars">
+              <span class="bstar">☆</span>
+              <span class="bstar">☆</span>
+              <span class="bstar">☆</span>
+            </div>
+            <span id="battle-destruction" class="battle-pct">0%</span>
+          </div>
+        </div>
+
+        <div class="battle-controls-row">
+          <div id="battle-tactic-tip" class="battle-tip">منجنیق به دیوار، سواره‌نظام از جناحین، کماندار روی ارتفاعات و یا نبرد اول‌شخص!</div>
+          <div class="battle-btns-mini">
+            <button id="btn-toggle-fps" class="b-mini-btn fps-toggle">👁️ اول‌شخص سه‌بعدی</button>
+            <button id="btn-battle-speed" class="b-mini-btn">1x</button>
+            <button id="btn-battle-retreat" class="b-mini-btn danger">عقب‌نشینی</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="battle-canvas-wrap" id="battle-3d-wrap">
+        <div id="battle-3d-mount" class="three-mount"></div>
+
+        <div id="battle-hero-skill-wrap" class="battle-hero-skill-wrap hidden">
+          <button id="btn-hero-skill" class="hero-skill-btn">
+            <img src="assets/characters/arad.jpg" alt="مهارت آراد" />
+            <span>⚡ موج فرمانروا</span>
+          </button>
+        </div>
+
+        <!-- First-Person 3D Combat Overlay -->
+        <div id="fps-combat-hud" class="fps-combat-hud hidden">
+          <div class="fps-crosshair">✛</div>
+          <div class="fps-hp-bar-wrap">
+            <span>❤️ جان آراد:</span>
+            <div class="fps-hp-track"><div id="fps-hp-fill" class="fps-hp-fill"></div></div>
+            <span id="fps-hp-text">1000</span>
+          </div>
+          <div class="fps-controls-hint">حرکت: جوی‌استیک یا WASD • دیوارهای سالم سد راهند؛ با شمشیر یا منجنیق بشکن!</div>
+
+          <div id="fps-joystick" class="virtual-joystick fps-joy">
+            <div class="joystick-base">
+              <div class="joystick-knob" id="fps-joystick-knob"></div>
+            </div>
+          </div>
+
+          <div class="fps-action-buttons">
+            <button id="btn-fps-slash" class="fps-act-btn slash">
+              <span>⚔️</span>
+              <small>شمشیر</small>
+            </button>
+            <button id="btn-fps-blast" class="fps-act-btn blast">
+              <span>🔥</span>
+              <small>انرژی ۱۵⚡</small>
+            </button>
+            <button id="btn-fps-block" class="fps-act-btn block">
+              <span>🛡️</span>
+              <small>سپر</small>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="battle-deploy-bar" id="battle-deploy-bar"></div>
+    </section>
+
+    <!-- ==================== MODALS ==================== -->
+    <div id="modal-herald" class="modal-backdrop hidden">
+      <div class="modal-card herald-modal-card">
+        <div class="herald-modal-banner">
+          <span class="herald-urgent-tag">📯 خبر فوری از میدان نبرد</span>
+          <button class="modal-close-x" data-close="modal-herald">✕</button>
+        </div>
+        <div class="herald-modal-body">
+          <div class="herald-avatar-frame">
+            <img src="assets/characters/messenger_soldier.jpg" alt="سرباز خبررسان" />
+            <span class="herald-rank">پیک سلحشور آریانا</span>
+          </div>
+          <div class="herald-speech">
+            <h4 id="herald-popup-title">گزارش وضعیت</h4>
+            <p id="herald-popup-text"></p>
+          </div>
+        </div>
+        <div class="modal-footer-actions">
+          <button class="btn-clash-gold" data-close="modal-herald">فهمیدم، دستور اجرا شود!</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-story" class="modal-backdrop hidden">
+      <div class="modal-card story-modal-card">
+        <div class="story-scene-stage">
+          <img id="story-character-img" src="assets/characters/defeated_king.jpg" alt="شخصیت داستان" />
+          <div class="story-character-banner">
+            <span id="story-chapter-tag" class="tag-badge">فصل ۱</span>
+            <h3 id="story-character-name">پادشاه شکست‌خورده</h3>
+          </div>
+        </div>
+        <div class="story-dialogue-box">
+          <p id="story-narrative-text"></p>
+        </div>
+        <div id="story-choices-container" class="story-choices-container"></div>
+      </div>
+    </div>
+
+    <div id="modal-panel" class="modal-backdrop hidden">
+      <div class="modal-card panel-modal-card">
+        <div class="modal-header">
+          <h3 id="modal-panel-title">مدیریت</h3>
+          <button class="modal-close-x" data-close="modal-panel">✕</button>
+        </div>
+        <div id="modal-panel-body" class="modal-panel-body"></div>
+      </div>
+    </div>
+
+    <div id="modal-result" class="modal-backdrop hidden">
+      <div class="modal-card result-modal-card">
+        <div class="result-stars-display" id="result-stars-display">☆☆☆</div>
+        <h2 id="result-title">پیروزی در نبرد!</h2>
+        <p id="result-subtitle"></p>
+        <div class="result-stats-grid" id="result-stats-grid"></div>
+        <div id="result-tactical-review" class="result-tactical-review"></div>
+        <div class="modal-footer-actions">
+          <button id="btn-result-continue" class="btn-clash-gold">بازگشت و ثبت نتیجه</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-about" class="modal-backdrop hidden">
+      <div class="modal-card about-modal-card">
+        <div class="modal-header">
+          <h3>درباره امپراتوری آراد</h3>
+          <button class="modal-close-x" data-close="modal-about">✕</button>
+        </div>
+        <div class="about-body">
+          <div class="creator-logo-wrap">
+            <img id="creator-logo-img" src="assets/art/creator_emblem.png" alt="لوگوی سازنده امیرحسین بهین مقدم" onerror="this.style.display='none'; document.getElementById('creator-logo-svg').style.display='flex';" />
+            <div id="creator-logo-svg" class="creator-logo-fallback" style="display:none;"><span>👑</span></div>
+          </div>
+          <div class="about-creator-box">
+            <span class="about-label">سازنده بازی</span>
+            <h2 class="creator-name">سازنده: امیرحسین بهین مقدم</h2>
+            <p class="about-game-tag">ARIANA: EMPIRE AT WAR • 3D EDITION</p>
+          </div>
+          <div class="about-features-box">
+            <p>بازی استراتژیک، مدیریتی و اکشن سه‌بعدی با الهام از <strong>کلش اف کلنز</strong> و سبک انیمه:</p>
+            <ul>
+              <li>📊 داشبورد منظم مدیریت امپراتوری، مالیات، سپاه و گسترش قلمرو</li>
+              <li>🧱 ساخت‌وساز آزاد سه‌بعدی با چرخش ۹۰ درجه‌ای دیوارها و بناها</li>
+              <li>🚪 ورود واقعی به فضای داخلی کافه، کمپ نظامی، قلعه و ساختمان‌ها</li>
+              <li>🌍 بزرگ‌تر شدن واقعی نقشه با خرید زمین و فتح هر سرزمین دشمن</li>
+              <li>🗡️ نبرد هم‌زمان کلشی + حالت اول‌شخص سه‌بعدی با شمشیر و موج انرژی</li>
+            </ul>
+          </div>
+          <button class="btn-clash-gold" data-close="modal-about">بستن پنجره درباره</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Three.js UMD Engine + Modular 2D/3D Scripts -->
+  <script defer src="js/vendor/three.min.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/village2d.js"></script>
+  <script defer src="js/village3d.js"></script>
+  <script defer src="js/battle2d.js"></script>
+  <script defer src="js/battle3d.js"></script>
+  <script defer src="js/story.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
